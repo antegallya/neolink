@@ -585,7 +585,7 @@ pub struct TalkAbility {
     /// Duplexes known values `"FDX"`
     #[serde(default, rename = "duplexList")]
     pub duplex_list: Vec<DuplexList>,
-    /// audioStreamModes known values `"followVideoStream"`
+    /// audioStreamModes known values `"followVideoStream"` and `"mixAudioStream"`
     #[serde(default, rename = "audioStreamModeList")]
     pub audio_stream_mode_list: Vec<AudioStreamModeList>,
     /// AudioConfigs contains the details of the audio to follow
@@ -603,9 +603,9 @@ pub struct DuplexList {
 /// audioStreamModeList xml
 #[derive(PartialEq, Eq, Default, Debug, Deserialize, Serialize)]
 pub struct AudioStreamModeList {
-    /// The supported audio stream mode
-    #[serde(rename = "audioStreamMode")]
-    pub audio_stream_mode: String,
+    /// The supported audio stream modes
+    #[serde(rename = "audioStreamMode", default)]
+    pub audio_stream_mode: Vec<String>,
 }
 
 /// audioConfigList xml
