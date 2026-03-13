@@ -30,4 +30,7 @@ pub struct Opt {
     /// Use to change the volume of the input
     #[arg(short, long, default_value = "1.0")]
     pub volume: f32,
+    /// Use to select an "audio stream mode".
+    #[arg(short, long, default_value = "followVideoStream")]
+    pub audio_stream_mode: String,
 }

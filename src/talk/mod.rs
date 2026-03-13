@@ -27,6 +27,7 @@ pub(crate) async fn main(opt: Opt, reactor: NeoReactor) -> Result<()> {
     let camera = reactor.get(&opt.camera).await?;
     let config = camera.config().await?.borrow().clone();
     let name = config.name.clone();
+    let audio_stream_mode = &opt.audio_stream_mode.clone();
 
     let talk_ability = camera
         .run_task(|cam| {
@@ -48,12 +49,27 @@ pub(crate) async fn main(opt: Opt, reactor: NeoReactor) -> Result<()> {
     // Just copy that data from the first talk ability in the config have never seen more
     // than one ability
     let config_id = 0;
-
+    let supported_audio_stream_modes: Vec<&str> = talk_ability
+        .audio_stream_mode_list
+        .iter()
+        .flat_map(|m| m.audio_stream_mode.iter().map(|s| s.as_str()))
+        .collect();
     let talk_config = TalkConfig {
         channel_id: config.channel_id,
         duplex: talk_ability.duplex_list[config_id].duplex.clone(),
-        audio_stream_mode: talk_ability.audio_stream_mode_list[config_id]
-            .audio_stream_mode
+        audio_stream_mode: talk_ability.audio_stream_mode_list
+            .iter()
+            .flat_map(|m| m.audio_stream_mode.iter())
+            .find(|m| *m == audio_stream_mode)
+            .ok_or_else(||
+                anyhow!(
+                    concat!(
+                    "The camera {} does not support the required audio stream mode `{}`. ",
+                    "Supported audio streams are: {}"),
+                    name,
+                    audio_stream_mode,
+                    supported_audio_stream_modes.join(", ")
+            ))?
             .clone(),
         audio_config: talk_ability.audio_config_list[config_id]
             .audio_config
