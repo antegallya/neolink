@@ -138,7 +138,7 @@ enum CameraLocation {
 }
 
 impl BcCamera {
-    /// Try to connect to the camera via appropaite methods and return
+    /// Try to connect to the camera via appropriate methods and return
     /// the location that should be used
     async fn find_camera(options: &BcCameraOpt) -> Result<CameraLocation> {
         let discovery = Discovery::new().await?;

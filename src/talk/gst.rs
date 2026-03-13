@@ -117,7 +117,7 @@ fn set_data_channel(appsink: &AppSink, tx: Sender<Vec<u8>>) {
                     element_error!(
                         appsink,
                         ResourceError::Failed,
-                        ("Failed to interprete buffer as u8 ADPCM")
+                        ("Failed to interpret buffer as u8 ADPCM")
                     );
 
                     FlowError::Error
@@ -160,9 +160,9 @@ fn create_pipeline(
     // Here we give our audiotestsrc a name, so we can retrieve that element
     // from the resulting pipeline.
     let pipeline = launch_full(&launch_str, None, ParseFlags::empty())
-        .context("Unable to load gstreamer pipeline ensure all gstramer plugins are installed")?;
+        .context("Unable to load gstreamer pipeline ensure all gstreamer plugins are installed")?;
     let pipeline = pipeline.dynamic_cast::<Pipeline>().map_err(|_| {
-        anyhow!("Unable to create gstreamer pipeline ensure all gstramer plugins are installed")
+        anyhow!("Unable to create gstreamer pipeline ensure all gstreamer plugins are installed")
     })?;
 
     let appsink = get_sink(&pipeline)?;

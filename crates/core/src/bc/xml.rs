@@ -588,7 +588,7 @@ pub struct TalkAbility {
     /// audioStreamModes known values `"followVideoStream"` and `"mixAudioStream"`
     #[serde(default, rename = "audioStreamModeList")]
     pub audio_stream_mode_list: Vec<AudioStreamModeList>,
-    /// AudioConfigs contans the details of the audio to follow
+    /// AudioConfigs contains the details of the audio to follow
     #[serde(default, rename = "audioConfigList")]
     pub audio_config_list: Vec<AudioConfigList>,
 }

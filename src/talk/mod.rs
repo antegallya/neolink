@@ -90,7 +90,7 @@ pub(crate) async fn main(opt: Opt, reactor: NeoReactor) -> Result<()> {
         (Some(path), false) => gst::from_input(
             &format!(
                 "filesrc location={}",
-                path.to_str().expect("File path not UTF8 complient")
+                path.to_str().expect("File path not UTF8 compliant")
             ),
             opt.volume,
             block_size,
