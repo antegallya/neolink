@@ -77,7 +77,8 @@ pub(crate) async fn main(opt: Opt, reactor: NeoReactor) -> Result<()> {
         ..Default::default()
     };
 
-    let block_size = (talk_config.audio_config.length_per_encoder / 2) + 4;
+    let bytes_per_sample = talk_config.audio_config.sample_precision / 8;
+    let block_size = talk_config.audio_config.length_per_encoder / bytes_per_sample + 4;
     let sample_rate = talk_config.audio_config.sample_rate;
     if block_size == 0 || sample_rate == 0 {
         return Err(anyhow!(
